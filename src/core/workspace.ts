@@ -2,6 +2,13 @@ import config from '../../brief.json'
 
 export const meta = config
 export const routes = ['/', '/records', '/workbench', '/handoff'] as const
+export const navItems = [
+  { path: '/', label: meta.modules[0], testid: 'nav-overview' },
+  { path: '/records', label: meta.modules[1], testid: 'nav-records' },
+  { path: '/workbench', label: meta.modules[2], testid: 'nav-workbench' },
+  { path: '/merge', label: '双组底稿合并', testid: 'nav-merge' },
+  { path: '/handoff', label: meta.modules[3], testid: 'nav-handoff' },
+] as const
 export const roles = [
   { value: 'operator', label: '录入员' },
   { value: 'reviewer', label: '复核员' },

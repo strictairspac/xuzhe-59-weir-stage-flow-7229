@@ -1,14 +1,23 @@
-import { meta } from './workspace'
-import type { State } from './types'
+import type { MergeBatch, State } from './types'
 
-const key = meta.slug + ':workspace:v1'
+const key = 'xuzhe-59-weir-stage-flow:workspace:v1'
+
+function normalizeMerges(value: unknown): MergeBatch[] {
+  return Array.isArray(value) ? value as MergeBatch[] : []
+}
 
 export function readState(): State | undefined {
   try {
-    const data = JSON.parse(localStorage.getItem(key) ?? 'null')
+    const data = JSON.parse(localStorage.getItem(key) ?? 'null') as Partial<State> | null
     if (!data || !Array.isArray(data.items) || !Array.isArray(data.runs) || !Array.isArray(data.handoffs)) return
-    if (!['operator', 'reviewer', 'reader'].includes(data.role)) return
-    return data
+    if (!['operator', 'reviewer', 'reader'].includes(data.role ?? '')) return
+    return {
+      items: data.items,
+      runs: data.runs,
+      handoffs: data.handoffs,
+      role: data.role as State['role'],
+      merges: normalizeMerges(data.merges),
+    }
   } catch {
     return undefined
   }

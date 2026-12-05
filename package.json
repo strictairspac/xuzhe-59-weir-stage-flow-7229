@@ -22,7 +22,9 @@
     "dev": "vite",
     "check": "vue-tsc --noEmit",
     "build": "npm run check && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:merge": "mkdir -p .test-build && rolldown test/merge.test.ts --format esm --platform node --file .test-build/merge.test.mjs --clean-dir && node --test .test-build/merge.test.mjs",
+    "test": "npm run test:merge"
   },
   "engines": {
     "node": "22.23.4"
